@@ -1,115 +1,171 @@
-> [!NOTE]
-> * Updated April 20th to clarify Slurm script requirements for Parts 1-5.
+# 2D Heat Equation — Parallel HPC Implementations
 
-# CS 2050 Final Project
+Five parallel implementations of the 2D heat equation (Jacobi iteration) on
+an `N x N` grid, side by side, with bit-exact correctness against a NumPy
+reference and a uniform 3-trial timing protocol so all numbers are directly
+comparable.
 
-Deadline: **May 7, end of day.** Projects submitted late will lose 20% of the total available points, per day.
+Implementations: serial C++ baseline, OpenMP C++, MPI C++ (1D row
+decomposition, two nodes), CUDA C++ (naive and tiled), and three Python
+frameworks (CuPy, Numba CUDA, mpi4py).
 
-## Overview
-The final project requires you to apply the high-performance computing techniques learned in class to an algorithm or other computational task of your choice. The project will be completed **individually**. You will begin with a serial version of your algorithm, and then develop parallel versions using OpenMP, MPI, and CUDA. You will analyze its performance in scaling as well as with profiling tools. Finally, you will briefly explore an additional programming paradigm of your choice. You will report all results in a blog-style report.
+The full write-up is in [report/report.md](report/report.md).
 
-> [!IMPORTANT]
-> Your task/algorithm does not need to be extremely complex. A simple algorithm is sufficient, provided it is accompanied with careful implementations and thoughtful analysis. It is far more important to complete all the steps successfully than to have an elaborate algorithm. We expect the total project effort to be _less than or equal to two homework assignments_.
+## Results at a glance
 
-Use of external resources (including AI tools) is encouraged; however, each student is expected to understand every detail of their submission.
+Best wall time at the "golden config" (`N=2048`, `niter=500`,
+3-trial mean):
 
-## Project Components
+| Implementation                        | Wall time | Speedup vs serial |
+|---------------------------------------|----------:|------------------:|
+| Serial C++                            |   2.54 s  |              1.0x |
+| OpenMP C++ (16 threads)               |   0.26 s  |              9.9x |
+| MPI C++ (16 ranks, 2 nodes)           |   0.40 s  |              6.4x |
+| CUDA C++ naive  (NVIDIA L4, sm_89)    |   0.15 s  |             16.9x |
+| CuPy (NVIDIA L4)                      |   0.74 s  |              3.4x |
+| Numba CUDA (NVIDIA L4)                |   0.58 s  |              4.4x |
+| mpi4py (4 ranks, 1 node)*             |   3.03 s  |              0.84x|
 
-### Part 1: Serial Implementation [10 Points]
-Implement in C++ a serial version of your chosen algorithm to serve as the performance baseline. Measure runtime carefully. Include a Slurm script named `submit.slurm` that compiles and runs your code to illustrate its use. Our staff will run this script; please ensure it completes in less than 10 minutes.
+\*mpi4py runs on a single GPU-partition node (AMD EPYC) while serial
+and C++ MPI run on general-partition nodes (Intel Cascadelake). The
+serial-baseline speedup ratio above mixes hardware. Report section 7
+covers the per-iteration Python overhead that drives the gap on either
+hardware.
 
-### Part 2: OpenMP Implementation [10 Points]
-Parallelize your algorithm using OpenMP for shared-memory execution. Evaluate the performance across varying thread counts, and verify correctness with appropriate tests. Include a Slurm script named `submit.slurm` that compiles and runs your code to illustrate its use. Our staff will run this script; please ensure it completes in less than 10 minutes.
+All eight binaries (serial, OpenMP, MPI, CUDA naive, CUDA tiled, CuPy,
+Numba, mpi4py) produce bit-identical output against the NumPy reference
+at the N=128 correctness check (`max_abs = 0.000e+00, tol = 0.000e+00`).
+CUDA tiled is bit-exact but ~2% slower than naive at N=2048, so it is
+omitted from the table above (see report section 3.3 for the
+naive-vs-tiled comparison). The report covers:
 
-### Part 3: MPI Implementation [10 Points]
-Develop a C++ distributed-memory version using MPI. Design and analyze an appropriate communication strategy, and verify correctness with appropriate tests. Include a Slurm script named `submit.slurm` that compiles and runs your code (using at least two nodes) to illustrate its use. Our staff will run this script; please ensure it completes in less than 10 minutes.
+1. The 5-point Jacobi stencil has arithmetic intensity ~0.1 to 0.25
+   FLOP/byte, far left of the L4's ~1.6 FLOP/byte ridge. Nsight Compute
+   shows the CUDA tiled kernel achieves ~76% of peak memory bandwidth.
 
-### Part 4: CUDA Implementation [10 Points]
-Implement a GPU-accelerated version of your algorithm using CUDA. You may use any of the flavors of CUDA discussed during the course (including Python versions). Verify correctness with appropriate tests. Include a Slurm script named `submit.slurm` that compiles and runs your code to illustrate its use. Our staff will run this script; please ensure it completes in less than 10 minutes.
+   ![Roofline](report/figures/roofline.png)
 
-### Part 5: Additional Implementation [10 Points]
-Extend your project by exploring an additional language or framework not covered in Parts 1-4 (e.g., mpi4py, Python multiprocessing, Julia, PyTorch, JAX, Kokkos, or others). Compare performance, ease of development, and abstraction level against your previous implementations where applicable. Include a Slurm script named `submit.slurm` that compiles (if applicable) and runs your code to illustrate its use. Our staff will run this script; please ensure it completes in less than 10 minutes.
+2. Tiled and naive CUDA kernels are within ~4% across all problem
+   sizes. The L4's L2 cache absorbs the redundant reads that tiling was
+   designed to eliminate.
 
-### Part 6: Report [30 Points]
-Write a blog-style report summarizing your project. It should include an introduction to your algorithm, as well as methods, results, and conclusion sections. Explain your parallelization strategies and key performance results, including figures to showcase scaling (both strong and weak scaling) and further explain your ideas. Use at least one profiling tool (VTune for CPU, Nsight Systems or Nsight Compute for GPU) to identify bottlenecks or explain observed performance trends.
+   ![CUDA kernels](report/figures/cuda_kernels.png)
 
-We expect roughly 2500 words, but the exact word count is much less important than overall quality.
+3. CuPy is ~5x slower than CUDA C++ and mpi4py runs slower than serial
+   C++ at N=2048. Per-iteration Python overhead is the cause. The
+   report's Part 5 section discusses this.
 
-### Part 7: Professionalism [20 Points]
-How creative and ambitious is the project? Are the deliverables organized and of high quality? Have you followed all directions?
-
-## Submission Format
-Projects will be submitted following the same process used for Homework submissions.
-
-You will create your own copy of the provided GitHub template repository. All code and written components must be committed and pushed to your repository. Final submission will consist of a small PDF uploaded to Gradescope that identifies your final commit.
-
-Your repository must follow this structure:
+## Repository layout
 
 ```
-final-project/
-│
-├── README.md
-├── report
-│   └── report.md
-│   └── supporting figures, plots, etc
-├── serial/
-│   └── source files
-│   └── Slurm scripts that reproduce all results
-│   └── results, plots, etc
-├── openmp/
-│   └── source files
-│   └── Slurm scripts that reproduce all results
-│   └── results, plots, etc
-├── mpi/
-│   └── source files
-│   └── Slurm scripts that reproduce all results
-│   └── results, plots, etc
-├── cuda/
-│   └── source files
-│   └── Slurm scripts that reproduce all results
-│   └── results, plots, etc
-├── additional/
-│   └── source files
-│   └── Slurm scripts that reproduce all results
-│   └── results, plots, etc
+heat2d-parallel-hpc/
+├── README.md                  this file: project overview, layout, reproduction
+├── .gitignore
+├── regenerate_plots.sh        regenerate every figure from the per-impl
+│                              results/timings.csv files
+├── common/                    shared utilities (NumPy reference, diff checker, plot generator)
+├── serial/                    serial C++ baseline
+├── openmp/                    OpenMP C++ and VTune profile script
+├── mpi/                       MPI C++ (>= 2 nodes, 1D row decomp)
+├── cuda/                      CUDA C++ (naive and tiled) and Nsight Compute profile script
+├── additional/                Python frameworks (CuPy, Numba CUDA, mpi4py) and pinned requirements.txt
+└── report/
+    ├── report.md
+    ├── figures/               scaling plots, roofline, cross-paradigm bar
+    └── profiling/             Nsight Compute and VTune output for the report
 ```
 
-All directories must be used appropriately. Code should be clean and organized. Plots and results should be reproducible.
+Every implementation directory has its own `submit.slurm`, `README.md`, and a
+`results/timings.csv` produced by the Slurm job.
 
-### Create your own copy of this repository
+## Reproducing all results from a fresh login
 
-This repository is a [GitHub template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository). Use the following steps to [create your own repository from the template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template):
-1. Navigate to the main page, [here](https://code.harvard.edu/CS-2050/project).
-2. Click `Use this template` (located in the upper right side).
-3. Choose the following:
-    - For Owner, choose `CS-2050`.
-    - For Repository name, use `project-YourNetID`, replacing YourNetID with your actual NetID (e.g. wcw398).
-    - Set the visibility to `Private`.
-4. Click `Create repository`.
+```bash
+# 1. One-time Python venv setup (Python frameworks only).
+. ~/161588/spack/share/spack/setup-env.sh
+spack env activate -p CS-2050-gpu
+python -m venv --system-site-packages ~/venvs/cs2050
+source ~/venvs/cs2050/bin/activate
+pip install -r additional/requirements.txt
 
-When finished, go to [https://code.harvard.edu/CS-2050](https://code.harvard.edu/CS-2050) to verify your repository **has the correct name** and **is private**.
+# 2. Submit all five timing jobs (run from a login-node terminal,
+#    not from inside an OnDemand sys/dash session).
+cd <repo>/serial     && sbatch submit.slurm
+cd <repo>/openmp     && sbatch submit.slurm
+cd <repo>/mpi        && sbatch submit.slurm
+cd <repo>/cuda       && sbatch submit.slurm
+cd <repo>/additional && sbatch submit.slurm
 
-Disclaimer: the CS 2050 staff can view all private repositories in the organization; this is how we will grade your work.
+# 3. (Optional) Profiling jobs for the report.
+cd <repo>/cuda   && sbatch profile.slurm  # Nsight Compute
+cd <repo>/openmp && sbatch profile.slurm  # VTune
 
-You can now clone your repository. 
-```
-git clone https://code.harvard.edu/CS-2050/project-$USER
-```
-
-### Submission Instructions
-
-When finished, double check that all your work has been pushed to `https://code.harvard.edu/CS-2050/project-YourNetID`.
-Then, create a small PDF file containing:
-* your NetID,
-* the full commit hash corresponding to your final submission,
-* a link to that specific snapshot of the repository.
-
-For example:
-```
-wcw398
-d0c2bd4594a3dc23b9ce1958f0042a33cc8e6e20
-https://code.harvard.edu/CS-2050/project-wcw398/tree/d0c2bd4594a3dc23b9ce1958f0042a33cc8e6e20
+# 4. Once every submit.slurm has finished and all results/timings.csv
+#    files are up to date, regenerate every figure from those CSVs and
+#    propagate per-part copies into each <part>/plots/ subdirectory:
+./regenerate_plots.sh
 ```
 
-**Finally, upload this file to Gradescope as your final submission.**
-You do **not** need to match pages when uploading this to Gradescope if prompted.
+Total wall time: each `submit.slurm` finishes within the spec's 10-minute
+limit. Together the five timing jobs take roughly 10 minutes if run
+sequentially, less if you let them queue concurrently. `regenerate_plots.sh`
+takes under a minute.
+
+**Reproducibility notes**: every `submit.slurm` requests sole-tenancy of
+the compute node via `#SBATCH --exclusive`, so wall-time noise from
+co-tenants is removed. The Jacobi algorithm itself is bit-deterministic
+and uses no RNG, so reruns produce identical binary output, verified by
+the `tol=0.0` correctness checks in every script. Wall-time variance
+between reruns reflects cluster-level effects (which physical node Slurm
+assigns, inter-node fabric routing, BIOS/thermal state). Each `results/hardware.txt`
+records the Slurm job ID, assigned nodelist, git commit SHA, and the
+exact build flags so it can be confirmed the environment matches.
+
+`regenerate_plots.sh` reads each part's `results/timings.csv`, runs
+`common/plot_scaling.py`, `common/visualize_heat.py`, and
+`common/convergence_study.py`, then copies the relevant figures into
+`<part>/plots/` and the profiler screenshots into `<part>/plots/profiling/`.
+The master copies that `report/report.md` references stay in
+`report/figures/`. Run this script only after all the Slurm jobs above
+have finished, so the inputs are in place.
+
+## Algorithm
+
+Discrete 2D Laplacian via Jacobi iteration on an `N x N` grid with fixed
+Dirichlet boundary conditions (top edge = 100.0, all other edges = 0.0).
+Each iteration replaces every interior cell with the average of its four
+neighbours:
+
+```
+u_new[i, j] = 0.25 * (u[i-1, j] + u[i+1, j] + u[i, j-1] + u[i, j+1])
+```
+
+## Experimental protocol
+
+Uniform across every part.
+
+- **Strong scaling**: `N` in {1024, 2048}, `niter = 500`. OpenMP varies
+  threads in {1, 2, 4, 8, 16}. MPI varies ranks in {2, 4, 8, 16}.
+- **Weak scaling**: work-per-worker held constant.
+  - MPI: `N*N / ranks` constant at ~262k cells, with `(ranks, N)` in
+    {(2, 724), (4, 1024), (8, 1448), (16, 2048)}.
+  - OpenMP: `N*N / threads` constant, with `(threads, N)` in {(1, 512),
+    (2, 724), (4, 1024), (8, 1448), (16, 2048)}.
+  - CUDA and Python: strong scaling only (single-device or single-process).
+- **Golden config**: `N=2048, niter=500`, recorded by every implementation.
+- **Trials**: 3 trials per config in the same Slurm job. Downstream plots
+  show mean with stddev as visible error bars.
+- **Hardware info**: every `submit.slurm` dumps `lscpu`, memory, compiler
+  versions, and Slurm node assignment to `results/hardware.txt`.
+
+## I/O contracts
+
+- **Binary output**: raw little-endian `float64`, `N*N*8` bytes, no header,
+  row-major. Every implementation writes this format.
+- **TIMING line** (one per run, on stdout): `TIMING,<impl>,<config>,<N>,<niter>,<wall_seconds>`.
+- **Timings CSV** (collected by each `submit.slurm`): header
+  `impl,config,N,niter,trial,seconds,sweep` with `sweep` in
+  {strong, weak, baseline}.
+- **Correctness**: bit-exact match to the NumPy reference at `tol=0.0`.
+  Jacobi is deterministic, no `-ffast-math`, reduction order chosen to
+  match NumPy's left-associative slice addition.
