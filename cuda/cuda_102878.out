@@ -1,0 +1,215 @@
+CUDA_DIR=/shared/home/end090/project-end090/cuda
+PROJECT_DIR=/shared/home/end090/project-end090
+=== Hardware info ===
+Written: /shared/home/end090/project-end090/cuda/results/hardware.txt
+=== Build ===
+Built: /shared/home/end090/project-end090/cuda/build/heat_cuda_naive
+Built: /shared/home/end090/project-end090/cuda/build/heat_cuda_tiled
+=== Correctness check (N=128, niter=500) ===
+TIMING,reference,numpy,128,500,0.019969
+CHECKSUM,reference,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/reference_128_500.bin,131072 bytes
+TIMING,cuda,kernel=naive,128,500,0.003030
+CHECKSUM,cuda,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_128_500.bin,131072 bytes
+CHECK,cuda_naive,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+TIMING,cuda,kernel=tiled,128,500,0.002075
+CHECKSUM,cuda,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_128_500.bin,131072 bytes
+CHECK,cuda_tiled,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+=== Strong scaling sweep (3 trials per kernel x size) ===
+--- strong: kernel=naive N=512 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,512,500,0.005588
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_512_500_t1.bin,2097152 bytes
+--- strong: kernel=naive N=512 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,512,500,0.005035
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_512_500_t2.bin,2097152 bytes
+--- strong: kernel=naive N=512 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,512,500,0.005635
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_512_500_t3.bin,2097152 bytes
+--- strong: kernel=naive N=1024 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,1024,500,0.017083
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_1024_500_t1.bin,8388608 bytes
+--- strong: kernel=naive N=1024 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,1024,500,0.017027
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_1024_500_t2.bin,8388608 bytes
+--- strong: kernel=naive N=1024 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,1024,500,0.016918
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_1024_500_t3.bin,8388608 bytes
+--- strong: kernel=naive N=2048 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,2048,500,0.149837
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_2048_500_t1.bin,33554432 bytes
+--- strong: kernel=naive N=2048 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,2048,500,0.149260
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_2048_500_t2.bin,33554432 bytes
+--- strong: kernel=naive N=2048 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,2048,500,0.149832
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_2048_500_t3.bin,33554432 bytes
+--- strong: kernel=naive N=4096 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,4096,500,0.624061
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_4096_500_t1.bin,134217728 bytes
+--- strong: kernel=naive N=4096 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,4096,500,0.626957
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_4096_500_t2.bin,134217728 bytes
+--- strong: kernel=naive N=4096 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,4096,500,0.627572
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_4096_500_t3.bin,134217728 bytes
+--- strong: kernel=naive N=8192 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,8192,500,2.535215
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_8192_500_t1.bin,536870912 bytes
+--- strong: kernel=naive N=8192 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,8192,500,2.521040
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_8192_500_t2.bin,536870912 bytes
+--- strong: kernel=naive N=8192 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,8192,500,2.520344
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_8192_500_t3.bin,536870912 bytes
+--- strong: kernel=naive N=16384 niter=500 trial=1 ---
+TIMING,cuda,kernel=naive,16384,500,10.135421
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_16384_500_t1.bin,2147483648 bytes
+--- strong: kernel=naive N=16384 niter=500 trial=2 ---
+TIMING,cuda,kernel=naive,16384,500,10.393780
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_16384_500_t2.bin,2147483648 bytes
+--- strong: kernel=naive N=16384 niter=500 trial=3 ---
+TIMING,cuda,kernel=naive,16384,500,10.097090
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_naive_16384_500_t3.bin,2147483648 bytes
+--- strong: kernel=tiled N=512 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,512,500,0.005454
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_512_500_t1.bin,2097152 bytes
+--- strong: kernel=tiled N=512 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,512,500,0.005804
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_512_500_t2.bin,2097152 bytes
+--- strong: kernel=tiled N=512 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,512,500,0.005596
+CHECKSUM,cuda,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_512_500_t3.bin,2097152 bytes
+--- strong: kernel=tiled N=1024 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,1024,500,0.017337
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_1024_500_t1.bin,8388608 bytes
+--- strong: kernel=tiled N=1024 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,1024,500,0.017044
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_1024_500_t2.bin,8388608 bytes
+--- strong: kernel=tiled N=1024 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,1024,500,0.017174
+CHECKSUM,cuda,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_1024_500_t3.bin,8388608 bytes
+--- strong: kernel=tiled N=2048 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,2048,500,0.151964
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_2048_500_t1.bin,33554432 bytes
+--- strong: kernel=tiled N=2048 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,2048,500,0.152746
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_2048_500_t2.bin,33554432 bytes
+--- strong: kernel=tiled N=2048 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,2048,500,0.153363
+CHECKSUM,cuda,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_2048_500_t3.bin,33554432 bytes
+--- strong: kernel=tiled N=4096 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,4096,500,0.620737
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_4096_500_t1.bin,134217728 bytes
+--- strong: kernel=tiled N=4096 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,4096,500,0.621455
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_4096_500_t2.bin,134217728 bytes
+--- strong: kernel=tiled N=4096 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,4096,500,0.619061
+CHECKSUM,cuda,sum=5358930.876725,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_4096_500_t3.bin,134217728 bytes
+--- strong: kernel=tiled N=8192 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,8192,500,2.464427
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_8192_500_t1.bin,536870912 bytes
+--- strong: kernel=tiled N=8192 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,8192,500,2.464209
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_8192_500_t2.bin,536870912 bytes
+--- strong: kernel=tiled N=8192 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,8192,500,2.464922
+CHECKSUM,cuda,sum=10734980.683350,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_8192_500_t3.bin,536870912 bytes
+--- strong: kernel=tiled N=16384 niter=500 trial=1 ---
+TIMING,cuda,kernel=tiled,16384,500,10.030074
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_16384_500_t1.bin,2147483648 bytes
+--- strong: kernel=tiled N=16384 niter=500 trial=2 ---
+TIMING,cuda,kernel=tiled,16384,500,10.043793
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_16384_500_t2.bin,2147483648 bytes
+--- strong: kernel=tiled N=16384 niter=500 trial=3 ---
+TIMING,cuda,kernel=tiled,16384,500,10.030563
+CHECKSUM,cuda,sum=21487080.296544,max=100.000000
+WROTE,/shared/home/end090/project-end090/cuda/build/cuda_tiled_16384_500_t3.bin,2147483648 bytes
+=== Done. Timings written to /shared/home/end090/project-end090/cuda/results/timings.csv ===
+impl,config,N,niter,trial,seconds,sweep
+cuda,kernel=naive,512,500,1,0.005588,strong
+cuda,kernel=naive,512,500,2,0.005035,strong
+cuda,kernel=naive,512,500,3,0.005635,strong
+cuda,kernel=naive,1024,500,1,0.017083,strong
+cuda,kernel=naive,1024,500,2,0.017027,strong
+cuda,kernel=naive,1024,500,3,0.016918,strong
+cuda,kernel=naive,2048,500,1,0.149837,strong
+cuda,kernel=naive,2048,500,2,0.149260,strong
+cuda,kernel=naive,2048,500,3,0.149832,strong
+cuda,kernel=naive,4096,500,1,0.624061,strong
+cuda,kernel=naive,4096,500,2,0.626957,strong
+cuda,kernel=naive,4096,500,3,0.627572,strong
+cuda,kernel=naive,8192,500,1,2.535215,strong
+cuda,kernel=naive,8192,500,2,2.521040,strong
+cuda,kernel=naive,8192,500,3,2.520344,strong
+cuda,kernel=naive,16384,500,1,10.135421,strong
+cuda,kernel=naive,16384,500,2,10.393780,strong
+cuda,kernel=naive,16384,500,3,10.097090,strong
+cuda,kernel=tiled,512,500,1,0.005454,strong
+cuda,kernel=tiled,512,500,2,0.005804,strong
+cuda,kernel=tiled,512,500,3,0.005596,strong
+cuda,kernel=tiled,1024,500,1,0.017337,strong
+cuda,kernel=tiled,1024,500,2,0.017044,strong
+cuda,kernel=tiled,1024,500,3,0.017174,strong
+cuda,kernel=tiled,2048,500,1,0.151964,strong
+cuda,kernel=tiled,2048,500,2,0.152746,strong
+cuda,kernel=tiled,2048,500,3,0.153363,strong
+cuda,kernel=tiled,4096,500,1,0.620737,strong
+cuda,kernel=tiled,4096,500,2,0.621455,strong
+cuda,kernel=tiled,4096,500,3,0.619061,strong
+cuda,kernel=tiled,8192,500,1,2.464427,strong
+cuda,kernel=tiled,8192,500,2,2.464209,strong
+cuda,kernel=tiled,8192,500,3,2.464922,strong
+cuda,kernel=tiled,16384,500,1,10.030074,strong
+cuda,kernel=tiled,16384,500,2,10.043793,strong
+cuda,kernel=tiled,16384,500,3,10.030563,strong
+=== Summary ===
+cuda/kernel=tiled/N=1024            mean=0.0172s (n=3)
+cuda/kernel=naive/N=8192            mean=2.5255s (n=3)
+cuda/kernel=tiled/N=8192            mean=2.4645s (n=3)
+cuda/kernel=tiled/N=16384           mean=10.0348s (n=3)
+cuda/kernel=naive/N=4096            mean=0.6262s (n=3)
+cuda/kernel=tiled/N=4096            mean=0.6204s (n=3)
+cuda/kernel=naive/N=2048            mean=0.1496s (n=3)
+cuda/kernel=tiled/N=2048            mean=0.1527s (n=3)
+cuda/kernel=naive/N=16384           mean=10.2088s (n=3)
+cuda/kernel=naive/N=512             mean=0.0054s (n=3)
+cuda/kernel=tiled/N=512             mean=0.0056s (n=3)
+cuda/kernel=naive/N=1024            mean=0.0170s (n=3)

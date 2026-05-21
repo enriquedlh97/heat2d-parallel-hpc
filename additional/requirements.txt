@@ -1,0 +1,6 @@
+cupy-cuda12x==14.0.1
+numba==0.65.1
+mpi4py==4.1.1
+numpy==2.4.4
+matplotlib==3.10.9
+pandas==3.0.2

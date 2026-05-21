@@ -1,0 +1,82 @@
+SERIAL_DIR=/shared/home/end090/project-end090/serial
+PROJECT_DIR=/shared/home/end090/project-end090
+=== Hardware info ===
+Written: /shared/home/end090/project-end090/serial/results/hardware.txt
+=== Build ===
+Built: /shared/home/end090/project-end090/serial/build/heat_serial
+=== Correctness check (N=128, niter=500) ===
+TIMING,reference,numpy,128,500,0.030012
+CHECKSUM,reference,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/reference_128_500.bin,131072 bytes
+TIMING,serial,threads=1,128,500,0.005393
+CHECKSUM,serial,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_128_500.bin,131072 bytes
+CHECK,serial,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+=== Baseline sweep (3 trials per size) ===
+--- baseline: N=256 niter=500 trial=1 ---
+TIMING,serial,threads=1,256,500,0.020482
+CHECKSUM,serial,sum=318884.183003,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_256_500_t1.bin,524288 bytes
+--- baseline: N=256 niter=500 trial=2 ---
+TIMING,serial,threads=1,256,500,0.019985
+CHECKSUM,serial,sum=318884.183003,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_256_500_t2.bin,524288 bytes
+--- baseline: N=256 niter=500 trial=3 ---
+TIMING,serial,threads=1,256,500,0.020067
+CHECKSUM,serial,sum=318884.183003,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_256_500_t3.bin,524288 bytes
+--- baseline: N=512 niter=500 trial=1 ---
+TIMING,serial,threads=1,512,500,0.094132
+CHECKSUM,serial,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_512_500_t1.bin,2097152 bytes
+--- baseline: N=512 niter=500 trial=2 ---
+TIMING,serial,threads=1,512,500,0.094013
+CHECKSUM,serial,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_512_500_t2.bin,2097152 bytes
+--- baseline: N=512 niter=500 trial=3 ---
+TIMING,serial,threads=1,512,500,0.095852
+CHECKSUM,serial,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_512_500_t3.bin,2097152 bytes
+--- baseline: N=1024 niter=500 trial=1 ---
+TIMING,serial,threads=1,1024,500,0.457701
+CHECKSUM,serial,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_1024_500_t1.bin,8388608 bytes
+--- baseline: N=1024 niter=500 trial=2 ---
+TIMING,serial,threads=1,1024,500,0.464487
+CHECKSUM,serial,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_1024_500_t2.bin,8388608 bytes
+--- baseline: N=1024 niter=500 trial=3 ---
+TIMING,serial,threads=1,1024,500,0.479929
+CHECKSUM,serial,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_1024_500_t3.bin,8388608 bytes
+--- baseline: N=2048 niter=500 trial=1 ---
+TIMING,serial,threads=1,2048,500,2.531349
+CHECKSUM,serial,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_2048_500_t1.bin,33554432 bytes
+--- baseline: N=2048 niter=500 trial=2 ---
+TIMING,serial,threads=1,2048,500,2.535680
+CHECKSUM,serial,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_2048_500_t2.bin,33554432 bytes
+--- baseline: N=2048 niter=500 trial=3 ---
+TIMING,serial,threads=1,2048,500,2.539597
+CHECKSUM,serial,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/serial/build/serial_2048_500_t3.bin,33554432 bytes
+=== Done. Timings written to /shared/home/end090/project-end090/serial/results/timings.csv ===
+impl,config,N,niter,trial,seconds,sweep
+serial,threads=1,256,500,1,0.020482,baseline
+serial,threads=1,256,500,2,0.019985,baseline
+serial,threads=1,256,500,3,0.020067,baseline
+serial,threads=1,512,500,1,0.094132,baseline
+serial,threads=1,512,500,2,0.094013,baseline
+serial,threads=1,512,500,3,0.095852,baseline
+serial,threads=1,1024,500,1,0.457701,baseline
+serial,threads=1,1024,500,2,0.464487,baseline
+serial,threads=1,1024,500,3,0.479929,baseline
+serial,threads=1,2048,500,1,2.531349,baseline
+serial,threads=1,2048,500,2,2.535680,baseline
+serial,threads=1,2048,500,3,2.539597,baseline
+=== Summary ===
+serial/threads=1/N=1024        mean=0.4674s (n=3)
+serial/threads=1/N=512         mean=0.0947s (n=3)
+serial/threads=1/N=2048        mean=2.5355s (n=3)
+serial/threads=1/N=256         mean=0.0202s (n=3)

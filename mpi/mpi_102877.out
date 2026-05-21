@@ -1,0 +1,227 @@
+MPI_DIR=/shared/home/end090/project-end090/mpi
+PROJECT_DIR=/shared/home/end090/project-end090
+=== Hardware info ===
+Written: /shared/home/end090/project-end090/mpi/results/hardware.txt
+=== Build ===
+Built: /shared/home/end090/project-end090/mpi/build/heat_mpi
+=== Correctness check (ranks=4, N=128, niter=500) ===
+TIMING,reference,numpy,128,500,0.028696
+CHECKSUM,reference,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/reference_128_500.bin,131072 bytes
+TIMING,mpi,ranks=4,128,500,0.076845
+CHECKSUM,mpi,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_128_500_r4.bin,131072 bytes
+CHECK,mpi,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+=== Strong scaling sweep (3 trials per config) ===
+--- strong: N=1024 niter=500 ranks=2 trial=1 ---
+TIMING,mpi,ranks=2,1024,500,0.287428
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r2_t1.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=2 trial=2 ---
+TIMING,mpi,ranks=2,1024,500,0.285764
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r2_t2.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=2 trial=3 ---
+TIMING,mpi,ranks=2,1024,500,0.286725
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r2_t3.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=4 trial=1 ---
+TIMING,mpi,ranks=4,1024,500,0.315141
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t1.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=4 trial=2 ---
+TIMING,mpi,ranks=4,1024,500,0.315376
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t2.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=4 trial=3 ---
+TIMING,mpi,ranks=4,1024,500,0.317906
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t3.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=8 trial=1 ---
+TIMING,mpi,ranks=8,1024,500,0.194194
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r8_t1.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=8 trial=2 ---
+TIMING,mpi,ranks=8,1024,500,0.199267
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r8_t2.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=8 trial=3 ---
+TIMING,mpi,ranks=8,1024,500,0.202034
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r8_t3.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=16 trial=1 ---
+TIMING,mpi,ranks=16,1024,500,0.134300
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r16_t1.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=16 trial=2 ---
+TIMING,mpi,ranks=16,1024,500,0.136571
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r16_t2.bin,8388608 bytes
+--- strong: N=1024 niter=500 ranks=16 trial=3 ---
+TIMING,mpi,ranks=16,1024,500,0.137513
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r16_t3.bin,8388608 bytes
+--- strong: N=2048 niter=500 ranks=2 trial=1 ---
+TIMING,mpi,ranks=2,2048,500,1.071502
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_t1.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=2 trial=2 ---
+TIMING,mpi,ranks=2,2048,500,1.086477
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_t2.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=2 trial=3 ---
+TIMING,mpi,ranks=2,2048,500,1.168541
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_t3.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=4 trial=1 ---
+TIMING,mpi,ranks=4,2048,500,0.930385
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r4_t1.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=4 trial=2 ---
+TIMING,mpi,ranks=4,2048,500,1.053960
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r4_t2.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=4 trial=3 ---
+TIMING,mpi,ranks=4,2048,500,1.026791
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r4_t3.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=8 trial=1 ---
+TIMING,mpi,ranks=8,2048,500,0.586358
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r8_t1.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=8 trial=2 ---
+TIMING,mpi,ranks=8,2048,500,0.603294
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r8_t2.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=8 trial=3 ---
+TIMING,mpi,ranks=8,2048,500,0.555796
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r8_t3.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=16 trial=1 ---
+TIMING,mpi,ranks=16,2048,500,0.367804
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t1.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=16 trial=2 ---
+TIMING,mpi,ranks=16,2048,500,0.464491
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t2.bin,33554432 bytes
+--- strong: N=2048 niter=500 ranks=16 trial=3 ---
+TIMING,mpi,ranks=16,2048,500,0.363275
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t3.bin,33554432 bytes
+=== Weak scaling sweep (3 trials per config) ===
+--- weak: ranks=2 N=724 niter=500 trial=1 ---
+TIMING,mpi,ranks=2,724,500,0.162910
+CHECKSUM,mpi,sum=933139.873802,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_724_500_r2_t1.bin,4193408 bytes
+--- weak: ranks=2 N=724 niter=500 trial=2 ---
+TIMING,mpi,ranks=2,724,500,0.160311
+CHECKSUM,mpi,sum=933139.873802,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_724_500_r2_t2.bin,4193408 bytes
+--- weak: ranks=2 N=724 niter=500 trial=3 ---
+TIMING,mpi,ranks=2,724,500,0.157283
+CHECKSUM,mpi,sum=933139.873802,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_724_500_r2_t3.bin,4193408 bytes
+--- weak: ranks=4 N=1024 niter=500 trial=1 ---
+TIMING,mpi,ranks=4,1024,500,0.310970
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t1.bin,8388608 bytes
+--- weak: ranks=4 N=1024 niter=500 trial=2 ---
+TIMING,mpi,ranks=4,1024,500,0.313782
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t2.bin,8388608 bytes
+--- weak: ranks=4 N=1024 niter=500 trial=3 ---
+TIMING,mpi,ranks=4,1024,500,0.314270
+CHECKSUM,mpi,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1024_500_r4_t3.bin,8388608 bytes
+--- weak: ranks=8 N=1448 niter=500 trial=1 ---
+TIMING,mpi,ranks=8,1448,500,0.284586
+CHECKSUM,mpi,sum=1883398.677517,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1448_500_r8_t1.bin,16773632 bytes
+--- weak: ranks=8 N=1448 niter=500 trial=2 ---
+TIMING,mpi,ranks=8,1448,500,0.286081
+CHECKSUM,mpi,sum=1883398.677517,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1448_500_r8_t2.bin,16773632 bytes
+--- weak: ranks=8 N=1448 niter=500 trial=3 ---
+TIMING,mpi,ranks=8,1448,500,0.328809
+CHECKSUM,mpi,sum=1883398.677517,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_1448_500_r8_t3.bin,16773632 bytes
+--- weak: ranks=16 N=2048 niter=500 trial=1 ---
+TIMING,mpi,ranks=16,2048,500,0.364759
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t1.bin,33554432 bytes
+--- weak: ranks=16 N=2048 niter=500 trial=2 ---
+TIMING,mpi,ranks=16,2048,500,0.412439
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t2.bin,33554432 bytes
+--- weak: ranks=16 N=2048 niter=500 trial=3 ---
+TIMING,mpi,ranks=16,2048,500,0.367318
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r16_t3.bin,33554432 bytes
+=== Single-node control sweep (ranks=2, both on one node) ===
+--- control: ranks=2 single-node N=2048 niter=500 trial=1 ---
+TIMING,mpi,ranks=2,2048,500,1.962445
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_singlenode_t1.bin,33554432 bytes
+--- control: ranks=2 single-node N=2048 niter=500 trial=2 ---
+TIMING,mpi,ranks=2,2048,500,1.962751
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_singlenode_t2.bin,33554432 bytes
+--- control: ranks=2 single-node N=2048 niter=500 trial=3 ---
+TIMING,mpi,ranks=2,2048,500,1.942526
+CHECKSUM,mpi,sum=2670905.973414,max=100.000000
+WROTE,/shared/home/end090/project-end090/mpi/build/mpi_2048_500_r2_singlenode_t3.bin,33554432 bytes
+=== Done. Timings written to /shared/home/end090/project-end090/mpi/results/timings.csv ===
+impl,config,N,niter,trial,seconds,sweep
+mpi,ranks=2,1024,500,1,0.287428,strong
+mpi,ranks=2,1024,500,2,0.285764,strong
+mpi,ranks=2,1024,500,3,0.286725,strong
+mpi,ranks=4,1024,500,1,0.315141,strong
+mpi,ranks=4,1024,500,2,0.315376,strong
+mpi,ranks=4,1024,500,3,0.317906,strong
+mpi,ranks=8,1024,500,1,0.194194,strong
+mpi,ranks=8,1024,500,2,0.199267,strong
+mpi,ranks=8,1024,500,3,0.202034,strong
+mpi,ranks=16,1024,500,1,0.134300,strong
+mpi,ranks=16,1024,500,2,0.136571,strong
+mpi,ranks=16,1024,500,3,0.137513,strong
+mpi,ranks=2,2048,500,1,1.071502,strong
+mpi,ranks=2,2048,500,2,1.086477,strong
+mpi,ranks=2,2048,500,3,1.168541,strong
+mpi,ranks=4,2048,500,1,0.930385,strong
+mpi,ranks=4,2048,500,2,1.053960,strong
+mpi,ranks=4,2048,500,3,1.026791,strong
+mpi,ranks=8,2048,500,1,0.586358,strong
+mpi,ranks=8,2048,500,2,0.603294,strong
+mpi,ranks=8,2048,500,3,0.555796,strong
+mpi,ranks=16,2048,500,1,0.367804,strong
+mpi,ranks=16,2048,500,2,0.464491,strong
+mpi,ranks=16,2048,500,3,0.363275,strong
+mpi,ranks=2,724,500,1,0.162910,weak
+mpi,ranks=2,724,500,2,0.160311,weak
+mpi,ranks=2,724,500,3,0.157283,weak
+mpi,ranks=4,1024,500,1,0.310970,weak
+mpi,ranks=4,1024,500,2,0.313782,weak
+mpi,ranks=4,1024,500,3,0.314270,weak
+mpi,ranks=8,1448,500,1,0.284586,weak
+mpi,ranks=8,1448,500,2,0.286081,weak
+mpi,ranks=8,1448,500,3,0.328809,weak
+mpi,ranks=16,2048,500,1,0.364759,weak
+mpi,ranks=16,2048,500,2,0.412439,weak
+mpi,ranks=16,2048,500,3,0.367318,weak
+mpi,ranks=2_singlenode,2048,500,1,1.962445,control
+mpi,ranks=2_singlenode,2048,500,2,1.962751,control
+mpi,ranks=2_singlenode,2048,500,3,1.942526,control
+=== Summary ===
+strong mpi/ranks=16/N=2048            mean=0.3985s (n=3)
+strong mpi/ranks=2/N=2048             mean=1.1088s (n=3)
+strong mpi/ranks=4/N=1024             mean=0.3161s (n=3)
+strong mpi/ranks=8/N=2048             mean=0.5818s (n=3)
+strong mpi/ranks=16/N=1024            mean=0.1361s (n=3)
+strong mpi/ranks=2/N=1024             mean=0.2866s (n=3)
+strong mpi/ranks=4/N=2048             mean=1.0037s (n=3)
+strong mpi/ranks=8/N=1024             mean=0.1985s (n=3)
+weak   mpi/ranks=16/N=2048            mean=0.3815s (n=3)
+weak   mpi/ranks=4/N=1024             mean=0.3130s (n=3)
+weak   mpi/ranks=2/N=724              mean=0.1602s (n=3)
+weak   mpi/ranks=8/N=1448             mean=0.2998s (n=3)

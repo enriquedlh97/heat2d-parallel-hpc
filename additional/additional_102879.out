@@ -1,0 +1,168 @@
+ADDL_DIR=/shared/home/end090/project-end090/additional
+PROJECT_DIR=/shared/home/end090/project-end090
+=== Hardware info ===
+Written: /shared/home/end090/project-end090/additional/results/hardware.txt
+=== Correctness checks (N=128, niter=500) ===
+TIMING,reference,numpy,128,500,0.021124
+CHECKSUM,reference,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/reference_128_500.bin,131072 bytes
+TIMING,cupy,framework=cupy,128,500,0.114342
+CHECKSUM,cupy,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_128_500.bin,131072 bytes
+CHECK,cupy,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+TIMING,numba,framework=numba,128,500,11.065496
+CHECKSUM,numba,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_128_500.bin,131072 bytes
+CHECK,numba,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+TIMING,mpi4py,ranks=4,128,500,0.020247
+CHECKSUM,mpi4py,sum=150882.626545,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_128_500_r4.bin,131072 bytes
+CHECK,mpi4py,PASS,N=128,max_abs=0.000e+00,l2=0.000e+00,tol=0.000e+00
+=== Strong scaling sweep (3 trials per framework x size) ===
+--- strong: cupy N=512 trial=1 ---
+TIMING,cupy,framework=cupy,512,500,0.075810
+CHECKSUM,cupy,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_512_500_t1.bin,2097152 bytes
+--- strong: numba N=512 trial=1 ---
+TIMING,numba,framework=numba,512,500,0.558715
+CHECKSUM,numba,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_512_500_t1.bin,2097152 bytes
+--- strong: mpi4py N=512 trial=1 ranks=4 ---
+TIMING,mpi4py,ranks=4,512,500,0.127586
+CHECKSUM,mpi4py,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_512_500_t1.bin,2097152 bytes
+--- strong: cupy N=512 trial=2 ---
+TIMING,cupy,framework=cupy,512,500,0.074669
+CHECKSUM,cupy,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_512_500_t2.bin,2097152 bytes
+--- strong: numba N=512 trial=2 ---
+TIMING,numba,framework=numba,512,500,0.530582
+CHECKSUM,numba,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_512_500_t2.bin,2097152 bytes
+--- strong: mpi4py N=512 trial=2 ranks=4 ---
+TIMING,mpi4py,ranks=4,512,500,0.127918
+CHECKSUM,mpi4py,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_512_500_t2.bin,2097152 bytes
+--- strong: cupy N=512 trial=3 ---
+TIMING,cupy,framework=cupy,512,500,0.064420
+CHECKSUM,cupy,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_512_500_t3.bin,2097152 bytes
+--- strong: numba N=512 trial=3 ---
+TIMING,numba,framework=numba,512,500,0.517250
+CHECKSUM,numba,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_512_500_t3.bin,2097152 bytes
+--- strong: mpi4py N=512 trial=3 ranks=4 ---
+TIMING,mpi4py,ranks=4,512,500,0.128075
+CHECKSUM,mpi4py,sum=654887.295918,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_512_500_t3.bin,2097152 bytes
+--- strong: cupy N=1024 trial=1 ---
+TIMING,cupy,framework=cupy,1024,500,0.065678
+CHECKSUM,cupy,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_1024_500_t1.bin,8388608 bytes
+--- strong: numba N=1024 trial=1 ---
+TIMING,numba,framework=numba,1024,500,0.488349
+CHECKSUM,numba,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_1024_500_t1.bin,8388608 bytes
+--- strong: mpi4py N=1024 trial=1 ranks=4 ---
+TIMING,mpi4py,ranks=4,1024,500,0.434796
+CHECKSUM,mpi4py,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_1024_500_t1.bin,8388608 bytes
+--- strong: cupy N=1024 trial=2 ---
+TIMING,cupy,framework=cupy,1024,500,0.064231
+CHECKSUM,cupy,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_1024_500_t2.bin,8388608 bytes
+--- strong: numba N=1024 trial=2 ---
+TIMING,numba,framework=numba,1024,500,0.433132
+CHECKSUM,numba,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_1024_500_t2.bin,8388608 bytes
+--- strong: mpi4py N=1024 trial=2 ranks=4 ---
+TIMING,mpi4py,ranks=4,1024,500,0.435027
+CHECKSUM,mpi4py,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_1024_500_t2.bin,8388608 bytes
+--- strong: cupy N=1024 trial=3 ---
+TIMING,cupy,framework=cupy,1024,500,0.060350
+CHECKSUM,cupy,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_1024_500_t3.bin,8388608 bytes
+--- strong: numba N=1024 trial=3 ---
+TIMING,numba,framework=numba,1024,500,0.538607
+CHECKSUM,numba,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_1024_500_t3.bin,8388608 bytes
+--- strong: mpi4py N=1024 trial=3 ranks=4 ---
+TIMING,mpi4py,ranks=4,1024,500,0.437580
+CHECKSUM,mpi4py,sum=1326893.521750,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_1024_500_t3.bin,8388608 bytes
+--- strong: cupy N=2048 trial=1 ---
+TIMING,cupy,framework=cupy,2048,500,0.741124
+CHECKSUM,cupy,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_2048_500_t1.bin,33554432 bytes
+--- strong: numba N=2048 trial=1 ---
+TIMING,numba,framework=numba,2048,500,0.629884
+CHECKSUM,numba,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_2048_500_t1.bin,33554432 bytes
+--- strong: mpi4py N=2048 trial=1 ranks=4 ---
+TIMING,mpi4py,ranks=4,2048,500,3.040351
+CHECKSUM,mpi4py,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_2048_500_t1.bin,33554432 bytes
+--- strong: cupy N=2048 trial=2 ---
+TIMING,cupy,framework=cupy,2048,500,0.751167
+CHECKSUM,cupy,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_2048_500_t2.bin,33554432 bytes
+--- strong: numba N=2048 trial=2 ---
+TIMING,numba,framework=numba,2048,500,0.550708
+CHECKSUM,numba,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_2048_500_t2.bin,33554432 bytes
+--- strong: mpi4py N=2048 trial=2 ranks=4 ---
+TIMING,mpi4py,ranks=4,2048,500,3.047991
+CHECKSUM,mpi4py,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_2048_500_t2.bin,33554432 bytes
+--- strong: cupy N=2048 trial=3 ---
+TIMING,cupy,framework=cupy,2048,500,0.738706
+CHECKSUM,cupy,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/cupy_2048_500_t3.bin,33554432 bytes
+--- strong: numba N=2048 trial=3 ---
+TIMING,numba,framework=numba,2048,500,0.554949
+CHECKSUM,numba,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/numba_2048_500_t3.bin,33554432 bytes
+--- strong: mpi4py N=2048 trial=3 ranks=4 ---
+TIMING,mpi4py,ranks=4,2048,500,3.010245
+CHECKSUM,mpi4py,sum=2670905.973412,max=100.000000
+WROTE,/shared/home/end090/project-end090/additional/build/mpi4py_2048_500_t3.bin,33554432 bytes
+=== Done. Timings written to /shared/home/end090/project-end090/additional/results/timings.csv ===
+impl,config,N,niter,trial,seconds,sweep
+cupy,framework=cupy,512,500,1,0.075810,strong
+numba,framework=numba,512,500,1,0.558715,strong
+mpi4py,ranks=4,512,500,1,0.127586,strong
+cupy,framework=cupy,512,500,2,0.074669,strong
+numba,framework=numba,512,500,2,0.530582,strong
+mpi4py,ranks=4,512,500,2,0.127918,strong
+cupy,framework=cupy,512,500,3,0.064420,strong
+numba,framework=numba,512,500,3,0.517250,strong
+mpi4py,ranks=4,512,500,3,0.128075,strong
+cupy,framework=cupy,1024,500,1,0.065678,strong
+numba,framework=numba,1024,500,1,0.488349,strong
+mpi4py,ranks=4,1024,500,1,0.434796,strong
+cupy,framework=cupy,1024,500,2,0.064231,strong
+numba,framework=numba,1024,500,2,0.433132,strong
+mpi4py,ranks=4,1024,500,2,0.435027,strong
+cupy,framework=cupy,1024,500,3,0.060350,strong
+numba,framework=numba,1024,500,3,0.538607,strong
+mpi4py,ranks=4,1024,500,3,0.437580,strong
+cupy,framework=cupy,2048,500,1,0.741124,strong
+numba,framework=numba,2048,500,1,0.629884,strong
+mpi4py,ranks=4,2048,500,1,3.040351,strong
+cupy,framework=cupy,2048,500,2,0.751167,strong
+numba,framework=numba,2048,500,2,0.550708,strong
+mpi4py,ranks=4,2048,500,2,3.047991,strong
+cupy,framework=cupy,2048,500,3,0.738706,strong
+numba,framework=numba,2048,500,3,0.554949,strong
+mpi4py,ranks=4,2048,500,3,3.010245,strong
+=== Summary ===
+mpi4py/ranks=4/N=1024                    mean=0.4358s (n=3)
+cupy/framework=cupy/N=1024               mean=0.0634s (n=3)
+mpi4py/ranks=4/N=512                     mean=0.1279s (n=3)
+numba/framework=numba/N=512              mean=0.5355s (n=3)
+numba/framework=numba/N=2048             mean=0.5785s (n=3)
+cupy/framework=cupy/N=512                mean=0.0716s (n=3)
+mpi4py/ranks=4/N=2048                    mean=3.0329s (n=3)
+cupy/framework=cupy/N=2048               mean=0.7437s (n=3)
+numba/framework=numba/N=1024             mean=0.4867s (n=3)

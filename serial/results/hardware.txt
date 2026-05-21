@@ -1,0 +1,94 @@
+# collected 2026-05-02T03:41:34Z on general-dy-general-cr-1
+# --- uname -a ---
+Linux general-dy-general-cr-1 6.1.166-197.305.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Mar 23 09:53:26 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+# --- lscpu ---
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  48
+On-line CPU(s) list:                     0-47
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8275CL CPU @ 3.00GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      24
+Socket(s):                               1
+Stepping:                                7
+BogoMIPS:                                5999.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves ida arat pku ospke avx512_vnni
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               768 KiB (24 instances)
+L1i cache:                               768 KiB (24 instances)
+L2 cache:                                24 MiB (24 instances)
+L3 cache:                                35.8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-47
+Vulnerability Gather data sampling:      Unknown: Dependent on hypervisor status
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported
+Vulnerability L1tf:                      Mitigation; PTE Inversion
+Vulnerability Mds:                       Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Vulnerable
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+# --- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:            92Gi       825Mi        90Gi        10Mi       1.1Gi        90Gi
+Swap:             0B          0B          0B
+# --- g++ --version ---
+g++ (Spack GCC) 14.3.0
+# --- #SBATCH directives (verbatim from this script) ---
+#SBATCH --job-name=heat-serial
+#SBATCH --partition=general
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --exclusive
+#SBATCH --time=00:10:00
+#SBATCH --output=serial_%j.out
+#SBATCH --error=serial_%j.err
+# --- SLURM env ---
+SLURM_JOB_ID=102871
+SLURM_JOB_NODELIST=general-dy-general-cr-1
+SLURM_JOB_CPUS_PER_NODE=48
+SLURM_NNODES=1
+SLURM_NTASKS=1
+# --- scontrol job info (sole-tenancy check) ---
+   NumNodes=1 NumCPUs=48 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   OverSubscribe=NO Contiguous=0 Licenses=(null) Network=(null)
+# --- git revision ---
+5b809e664e075e28d8fd6062fc188e85b65a55a9
+ M .gitignore
+ M README.md
+ D additional/additional_98506.err
+ D additional/additional_98506.out
+ M additional/results/hardware.txt
+ M additional/results/timings.csv
+ M additional/submit.slurm
+ M common/plot_scaling.py
+ D cuda/cuda_102760.err
+ D cuda/cuda_102760.out
+ D cuda/cuda_blocksize_102761.err
+ D cuda/cuda_blocksize_102761.out
+ D cuda/cuda_nsys_102763.err
+ D cuda/cuda_nsys_102763.out
+ D cuda/cuda_profile_102762.err
+ D cuda/cuda_profile_102762.out
+ M cuda/heat_cuda_tiled.cu
+ M cuda/nsys_profile.slurm
+ M cuda/plots/cuda_blocksize.png
+ M cuda/plots/cuda_kernels.png
+# --- build flags ---
+g++ -O3 -std=c++17 -Wall -Wextra

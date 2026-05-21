@@ -1,0 +1,45 @@
+# Generated 2026-05-02T03:48:30Z from /shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.nsys-rep
+
+Generating SQLite file /shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.sqlite from /shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.nsys-rep
+Processing [/shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.sqlite] with [/usr/local/cuda-12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                           Name                         
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ------------------------------------------------------
+    100.0        155694452        500  311388.9  267567.0    252832  22191861     980495.0  <unnamed>::jacobi_tiled(const double *, double *, int)
+
+Processing [/shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.sqlite] with [/usr/local/cuda-12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)               Operation              
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ------------------------------------
+     76.3          8732213   2511    3477.6    2079.0      1758     79072       8143.0  [CUDA memcpy Unified Host-to-Device]
+     23.7          2712855    192   14129.5    3471.5      1087     80096      22764.6  [CUDA memcpy Unified Device-to-Host]
+
+Processing [/shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.sqlite] with [/usr/local/cuda-12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)               Operation              
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------------------------
+     67.109   2511     0.027     0.008     0.004     1.044        0.110  [CUDA memcpy Unified Host-to-Device]
+     33.554    192     0.175     0.033     0.004     1.044        0.302  [CUDA memcpy Unified Device-to-Host]
+
+Processing [/shared/home/end090/project-end090/report/profiling/cuda_tiled_nsys_102882.sqlite] with [/usr/local/cuda-12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  ----------------------
+     70.6        384254251          2  192127125.5  192127125.5      59751  384194500  271624285.9  cudaMallocManaged     
+     28.4        154560838          1  154560838.0  154560838.0  154560838  154560838          0.0  cudaEventSynchronize  
+      0.6          3285852          2    1642926.0    1642926.0     998872    2286980     910829.9  cudaFree              
+      0.3          1546284        500       3092.6       2581.0       2510     169954       7539.0  cudaLaunchKernel      
+      0.1           762796          2     381398.0     381398.0       6470     756326     530228.3  cudaEventRecord       
+      0.0            20951          2      10475.5      10475.5        640      20311      13909.5  cudaEventCreate       
+      0.0             5700          1       5700.0       5700.0       5700       5700          0.0  cudaDeviceSynchronize 
+      0.0             2030          2       1015.0       1015.0        280       1750       1039.4  cudaEventDestroy      
+      0.0             1691          1       1691.0       1691.0       1691       1691          0.0  cuModuleGetLoadingMode
+

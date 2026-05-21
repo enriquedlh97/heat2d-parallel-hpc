@@ -1,0 +1,20 @@
+vtune: Using result path `/shared/home/end090/project-end090/report/profiling/openmp_vtune_102880'
+vtune: Executing actions  0 %                                                  vtune: Executing actions  0 % Finalizing results                               vtune: Executing actions 50 % Finalizing results                               vtune: Executing actions 50 % Generating a report                              vtune: Executing actions 50 % Setting data model parameters                    vtune: Executing actions 75 % Setting data model parameters                    vtune: Executing actions 75 % Generating a report                              Thread                       CPU Time  CPU Time:Effective Time  CPU Time:Spin Time  CPU Time:Overhead Time  PID   TID 
+---------------------------  --------  -----------------------  ------------------  ----------------------  ----  ----
+heat_openmp_pro (TID: 7489)    0.340s                   0.340s                  0s                      0s  7489  7489
+heat_openmp_pro (TID: 7512)    0.280s                   0.280s                  0s                      0s  7489  7512
+heat_openmp_pro (TID: 7513)    0.280s                   0.280s                  0s                      0s  7489  7513
+heat_openmp_pro (TID: 7514)    0.270s                   0.270s                  0s                      0s  7489  7514
+heat_openmp_pro (TID: 7515)    0.270s                   0.270s                  0s                      0s  7489  7515
+heat_openmp_pro (TID: 7516)    0.270s                   0.270s                  0s                      0s  7489  7516
+heat_openmp_pro (TID: 7517)    0.270s                   0.270s                  0s                      0s  7489  7517
+heat_openmp_pro (TID: 7519)    0.270s                   0.270s                  0s                      0s  7489  7519
+heat_openmp_pro (TID: 7520)    0.270s                   0.270s                  0s                      0s  7489  7520
+heat_openmp_pro (TID: 7522)    0.270s                   0.270s                  0s                      0s  7489  7522
+heat_openmp_pro (TID: 7523)    0.270s                   0.270s                  0s                      0s  7489  7523
+heat_openmp_pro (TID: 7524)    0.270s                   0.270s                  0s                      0s  7489  7524
+heat_openmp_pro (TID: 7525)    0.270s                   0.270s                  0s                      0s  7489  7525
+heat_openmp_pro (TID: 7526)    0.270s                   0.270s                  0s                      0s  7489  7526
+heat_openmp_pro (TID: 7518)    0.270s                   0.270s                  0s                      0s  7489  7518
+heat_openmp_pro (TID: 7521)    0.270s                   0.270s                  0s                      0s  7489  7521
+vtune: Executing actions 100 % Generating a report                             vtune: Executing actions 100 % done                                            

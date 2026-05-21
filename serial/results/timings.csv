@@ -1,0 +1,13 @@
+impl,config,N,niter,trial,seconds,sweep
+serial,threads=1,256,500,1,0.020482,baseline
+serial,threads=1,256,500,2,0.019985,baseline
+serial,threads=1,256,500,3,0.020067,baseline
+serial,threads=1,512,500,1,0.094132,baseline
+serial,threads=1,512,500,2,0.094013,baseline
+serial,threads=1,512,500,3,0.095852,baseline
+serial,threads=1,1024,500,1,0.457701,baseline
+serial,threads=1,1024,500,2,0.464487,baseline
+serial,threads=1,1024,500,3,0.479929,baseline
+serial,threads=1,2048,500,1,2.531349,baseline
+serial,threads=1,2048,500,2,2.535680,baseline
+serial,threads=1,2048,500,3,2.539597,baseline
